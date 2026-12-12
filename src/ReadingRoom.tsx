@@ -112,10 +112,7 @@ function Session({chapter,chapters,notes,progress,onProgress,onNote,onRemove,onG
     }
     frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
       frame=0;
-      if(resume?.version===chapter.version&&resume.percent>=100) {
-        window.scrollTo(0,document.documentElement.scrollHeight);
-        notify('已读完本章，可回到章首重读');
-      } else if(resume?.version===chapter.version&&resume.paragraph>1&&nodes[resume.paragraph-1]){
+      if(resume?.version===chapter.version&&resume.percent<100&&resume.paragraph>1&&nodes[resume.paragraph-1]){
         nodes[resume.paragraph-1].scrollIntoView({block:'start'});
         notify('已回到上次阅读处');
       } else if(resume&&resume.version!==chapter.version) notify('本章已更新，从章首开始阅读');

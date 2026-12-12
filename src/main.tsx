@@ -39,6 +39,12 @@ function Book(){
  const target=recent<0?0:(last.percent===100?(recent+1)%book.length:recent)
  const label=recent<0?'开始阅读':last.percent<100?'继续阅读':target===0?'重新阅读':'阅读下一章'
  const go=(id:string)=>{location.hash=id}
+ function begin(){
+   if(recent===book.length-1&&last.percent===100){
+     setProgress(previous=>previous.filter(p=>p.chapterId!==book[0].id))
+   }
+   go(book[target].id)
+ }
  useEffect(()=>{
    history.scrollRestoration='manual'
    function update(){setPos(initial());setCopy('');setManual('');window.scrollTo(0,0)}
@@ -95,7 +101,7 @@ function Book(){
        </button>
       })}
      </nav>
-     <button className="begin" onClick={()=>go(book[target].id)}><BookOpen size={18}/>{label}</button>
+     <button className="begin" onClick={begin}><BookOpen size={18}/>{label}</button>
      <p className="legend"><NotebookPen size={16}/>{stored?'进度和批注仅保存在当前浏览器。':'此浏览器无法保存进度和批注。'}</p>
      <div className="report"><button onClick={report}><Copy size={15}/>{copy||'复制测试结果'}</button>
      {manual&&<textarea aria-label="长按复制测试结果" readOnly onFocus={e=>e.target.select()} value={manual}/>}</div>
