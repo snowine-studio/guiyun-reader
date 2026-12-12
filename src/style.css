@@ -1,0 +1,57 @@
+:root{--ink:#163f38;--muted:#617168;--rule:#d8d8c7;--red:#a3452f;--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;color:var(--ink);background:#efefe5;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body,p,h1,h2,h3{margin:0}
+input,button{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:wait;opacity:.68}
+button:focus-visible,input:focus-visible{outline:3px solid #ac7245;outline-offset:3px}
+.library{display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 20% 24%,#fbf7ea,transparent 65%),linear-gradient(137deg,#f2f0e5,#d9e2d7);padding:4.5vh 4vw}
+.binding{width:min(100%,1210px);min-height:clamp(600px,79svh,730px);background:#fffcf3;display:grid;grid-template-columns:55% 45%;box-shadow:0 21px 60px #213b2d19,0 3px 8px #2e342114;overflow:hidden;border-radius:7px}
+.jacket{position:relative;isolation:isolate;background:#f2ecd9;container-type:inline-size}
+.jacket img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 49%;z-index:-1}
+.ink{position:absolute;left:10%;top:10%;display:flex;align-items:flex-start;gap:1.5cqw}
+.ink h1{font:600 15cqw/1.18 var(--song);letter-spacing:.055em;color:#173e37}
+.ink span{color:#fffaeb;font:500 clamp(12px,2.15cqw,17px)/1.13 var(--song);background:#b5452e;margin-top:2.8cqw;padding:.35em .27em;border-radius:3px;box-shadow:0 0 0 1px #b5452e,inset 0 0 0 1px #f9d1ab;transform:rotate(2deg)}
+.paper{padding:clamp(28px,4vw,65px);display:grid;align-items:center;min-width:0;background:linear-gradient(90deg,#584e2e09,transparent 12px),#fffcf5}
+.wait{min-height:100vh;display:grid;place-items:center;font:500 20px var(--song)}
+.ink h1{font-size:clamp(3.6rem,7.6vw,6.5rem);font-size:15cqw}
+.shelf{margin:auto;width:min(100%,385px);min-width:0}
+.overline,.shelf nav button,.shelf small,.shelf .begin,.legend,.report button{display:flex;align-items:center}
+.overline{gap:14px;justify-content:center;color:#9f5c39;margin:0 auto 15px}
+.overline i{width:43px;height:1px;background:#d6baa0}
+.shelf h2{text-align:center;font:600 clamp(1.75rem,2.35vw,2.2rem)/1.45 var(--song);letter-spacing:.1em}
+.lead{font-size:.94rem;text-align:center;line-height:1.83;color:var(--muted);margin:11px auto 27px}
+.shelf button{border:0;background:none;padding:0;min-height:44px}
+.shelf nav{border-top:1px solid var(--rule)}
+.shelf nav button{width:100%;padding:18px 0;gap:10px;border-bottom:1px solid var(--rule);text-align:left}
+.shelf nav button:hover{background:#f4f4e9}
+.shelf strong{font:550 1.22rem/1.45 var(--song);overflow-wrap:anywhere}
+.shelf small{margin-left:auto;white-space:nowrap;color:#607267;gap:4px;font-size:.9rem}
+.shelf nav svg{color:#708678}
+.shelf .begin{border-radius:6px;background:#164b40;color:#fffdf2;font:600 1.095rem/1.6 var(--song);width:100%;min-height:52px;padding:10px;justify-content:center;gap:10px;margin:29px auto 18px;letter-spacing:.11em;transition:background .2s}
+.shelf .begin:hover{background:#0c392f}
+.legend{font-size:.85rem;line-height:1.7;justify-content:center;gap:7px;color:#65756c}
+.report{text-align:center;margin-top:7px}
+.report button{margin:auto;color:#456d5e;justify-content:center;font-size:.88rem;gap:6px}
+.report button:hover{text-decoration:underline;text-underline-offset:5px}
+.report textarea{background:#fffdf6;border:1px solid var(--rule);width:100%;font:inherit;min-height:6rem;padding:.6rem;border-radius:6px;color:inherit}
+@media(min-width:761px) and (max-width:1070px){
+ .binding{grid-template-columns:49% 51%;min-height:575px}.jacket img{object-position:41% center}.paper{padding:30px}.ink{left:6%}
+}
+@media(max-width:760px){
+ .library{display:block;padding:0;background:#fffcf5}
+ .binding{display:block;border-radius:0;box-shadow:none;min-height:100svh}
+ .jacket{height:clamp(208px,66vw,340px)}
+ .ink{left:7%;top:8%}.ink h1{font-size:clamp(54px,14vw,82px)}.ink span{margin-top:9px}
+ .paper{padding:28px clamp(20px,6vw,44px) max(24px,env(safe-area-inset-bottom));background:none}
+ .overline{display:none}
+ .lead{margin:7px auto 20px;font-size:.93rem}
+ .shelf .begin{min-height:50px;margin:23px 0 15px}
+ .shelf{width:min(100%,455px)}
+ .shelf strong{font-size:1.15rem}
+ .shelf nav button{gap:6px;padding-block:17px}
+ .report{margin-top:3px}
+}
+@media(max-height:700px) and (max-width:760px){
+ .jacket{height:32svh}.paper{padding-top:16px}.lead{margin-bottom:14px}.shelf nav button{padding:13px 0}.shelf .begin{margin:18px auto 12px}
+}
